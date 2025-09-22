@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divine Om Page</title>
+<style>
+/* Reset */
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+
+/* Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+nav .logo { color: #00ffff; font-size: 24px; font-weight: bold; text-shadow: 0 0 5px #00ffff; }
+nav ul { list-style: none; display: flex; gap: 30px; }
+nav ul li a { color: #fff; text-decoration: none; font-size: 18px; transition: 0.3s; }
+nav ul li a:hover { color: #00ffff; text-shadow: 0 0 10px #00ffff; }
+
+/* Body & background */
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(270deg, #1a2a6c, #b21f1f, #fdbb2d);
+  background-size: 600% 600%;
+  animation: bgMove 20s ease infinite;
+  overflow: hidden;
+}
+@keyframes bgMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Central Om */
+.om-symbol {
+  font-size: 220px;
+  color: #00ffff;
+  text-shadow: 0 0 15px #00ffffaa,0 0 30px #00bfffaa,0 0 60px #009fffaa,0 0 120px #00ffff55;
+  animation: zoom 2s ease-in-out infinite alternate, glow 3s ease-in-out infinite alternate;
+  position: relative;
+  z-index: 2;
+}
+@keyframes zoom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.6) rotate(2deg); }
+  100% { transform: scale(1); }
+}
+@keyframes glow {
+  0% { text-shadow: 0 0 15px #00ffffaa,0 0 30px #00bfffaa,0 0 60px #009fffaa,0 0 120px #00ffff55; }
+  50% { text-shadow: 0 0 30px #00ffffaa,0 0 60px #00bfffaa,0 0 120px #009fffaa,0 0 240px #00ffff55; }
+  100% { text-shadow: 0 0 15px #00ffffaa,0 0 30px #00bfffaa,0 0 60px #009fffaa,0 0 120px #00ffff55; }
+}
+
+/* Spiral Aura */
+.aura {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  border: 2px solid rgba(0,255,255,0.3);
+  animation: spin 10s linear infinite, pulseAura 2s ease-in-out infinite alternate;
+  z-index: 1;
+}
+@keyframes spin { 0% { transform: rotate(0deg);} 100% { transform: rotate(360deg); } }
+@keyframes pulseAura { 0% { transform: scale(1) rotate(0deg);} 50% { transform: scale(1.2) rotate(180deg);} 100% { transform: scale(1) rotate(360deg);} }
+
+/* Floating particles */
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #00ffff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: orbit 5s linear infinite;
+}
+@keyframes orbit {
+  0% { transform: rotate(0deg) translateX(var(--distance)) rotate(0deg);}
+  100% { transform: rotate(360deg) translateX(var(--distance)) rotate(-360deg);}
+}
+</style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Bhakti</div>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Meditation</a></li>
+      <li><a href="#">Symbols</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Spiral aura -->
+  <div class="aura"></div>
+
+  <!-- Central Om -->
+  <div class="om-symbol">ॐ</div>
+
+  <!-- Particles -->
+  <div class="particle" style="--distance:150px; top:50%; left:50%;"></div>
+  <div class="particle" style="--distance:200px; top:50%; left:50%;"></div>
+  <div class="particle" style="--distance:100px; top:50%; left:50%;"></div>
+  <div class="particle" style="--distance:250px; top:50%; left:50%;"></div>
+  <div class="particle" style="--distance:180px; top:50%; left:50%;"></div>
+
+</body>
+</html>
